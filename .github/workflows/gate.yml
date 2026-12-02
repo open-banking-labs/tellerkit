@@ -34,6 +34,13 @@ jobs:
       - name: 安装依赖
         run: npm ci
 
+      - name: PR 标题符合提交规范
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node tools/check-commit-msg.mjs --subject "$PR_TITLE"
+
       # 宪法第 1 条：契约只能由人改，且必须留下提案。PR 用 base.sha，
       # push 用 event.before；取不到基线（新分支/浅克隆）时退回 HEAD^。
       - name: 契约变更必须带提案

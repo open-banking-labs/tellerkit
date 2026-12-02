@@ -40,7 +40,7 @@ Refs: #123
 - 本项目 squash merge：**PR 标题 = 未来的 commit 标题**，写 PR 标题时按上面全部规则走。
 - GitHub 自动追加的 ` (#80)` 允许；不要自己在标题里编 PR 号或阶段号。
 - PR 正文会成为 commit 正文：`改了什么` / `关联` / `自查` / `风险` 按本规范写，不贴 diff。
-- 本地提交走 `commit-msg` 钩子；PR 标题可用 `--subject` 单独检查。当前未接入 CI，先在评审时跑。
+- 本地提交走 `commit-msg` 钩子；PR 标题可用 `--subject` 单独检查。CI 在 PR 上校验标题（gate.yml）。
 
 ## 五个真实反例（历史标题 → 建议）
 
