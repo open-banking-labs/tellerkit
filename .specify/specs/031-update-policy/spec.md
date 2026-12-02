@@ -2,7 +2,7 @@
 
 - 能力 ID：`031-update-policy`
 - 状态：approved（P3.2）
-- 关联：`docs/PLAN.md` P3 更新与运维
+- 关联：`docs/archive/PLAN-2026-11.md` §6 P3 更新与运维
 
 ## 背景
 

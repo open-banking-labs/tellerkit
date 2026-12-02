@@ -31,17 +31,13 @@
 
 ## 已知障碍（开工前先知道，别当成自己的锅）
 
-- 2026-11-25 实测：`tools/check-ai-rules.mjs` 会**扫描 `.agents/worktrees/` 下的旧 worktree 拷贝**，而那份拷贝里含有 `dbg!(` 正则字面量，于是误报 `残留 dbg!()`，`npm run gate` 因此非 0。这是门禁自身的盲区（walkAll 未排除 `.agents/`），与本次文档无关；修法：给 `walkAll` 加排除，或清理旧 worktree。属于 AI-02 之外的独立小修，谁遇到谁提 `chore/` 分支。
-- `docs/reviews/` 目前未纳入版本管理（`git status` 里是 untracked）；AI-07 落地前先决定它是否入库。
+- 历史障碍（已修）：`check-ai-rules.mjs` 曾扫描 `.agents/worktrees/` 下旧拷贝造成误报；修法记录见 [台账归档 §6 第 3 条](archive/project-backlog-history-2026-11.md)，本机操作口径见 [handoff.md](handoff.md)。
+- `docs/reviews/` 已纳入版本管理，是**历史快照**；开工前不要把它当现行待办。
 
-## 全局约束（每个会话开工前读一遍）
+## 全局约束
 
-1. 只读区不得改：`contracts/**`、`docs/adr/**`、`docs/constitution.md`、`.agents/presets/**`、`changes/**`（只能新增提案）。
-2. 不在本机跑 cargo；编译走 `scripts/remote-build.sh`。本地只跑 `npm run gate` 的 node 部分。
-3. 门禁结论只认 `npm run gate` 的 exit code；失败不自动重试——一次失败、一次分析、一次人工决定。
-4. 一次任务一个文件 / 一个 trait / 一个页面；单次新增 >300 行退回重拆。
-5. 不得为实现改契约；不得跨层 import；前端不判权限。
-6. 别把指标当 KPI 刷（`docs/metrics.md` 的反模式一节）。
+规则只在根 [AGENTS.md](../AGENTS.md) 定义：只读区、编译纪律、门禁口径、任务粒度、不得改契约。
+本台账补充两条：指标只用于观察不刷 KPI（见 [metrics.md](metrics.md)）；缺契约写 `changes/` 提案，不自行加字段。
 
 ---
 

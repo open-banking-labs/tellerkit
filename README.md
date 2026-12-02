@@ -12,17 +12,8 @@
 
 ## 为什么值得这么做
 
-传统柜面客户端每次启动先拉菜单、再解析、再按权限过滤，首屏被网络往返拖住，断网就废了。
-
-TellerKit 把菜单树做成**本地签名的二进制包**，启动路径上没有任何网络调用：
-
-```
-读 .mtree (≤5ms) → 验签 (≤10ms) → 反序列化 → 权限剪枝 (<1ms) → 渲染
-                                                    ↓
-                                      渲染之后才做版本探测（<1KB）
-```
-
-断网照样启动；包被改一个字节就拒绝加载并回退上一版。
+本地签名菜单包让启动不依赖网络：读包 → 验签 → 剪枝 → 渲染；断网可启动，篡改即拒绝加载。
+三条红线与「明确不做」见 [docs/product-intent.md](docs/product-intent.md)。
 
 ## 现在有什么
 
@@ -91,23 +82,20 @@ L4 领域   packages/core           纯 Rust，无 GUI / DB / 网络依赖
 
 | 文档 | 什么时候读 |
 |---|---|
+| [docs/product-intent.md](docs/product-intent.md) | 先读：为什么这样设计、红线、明确不做 |
 | [docs/architecture.md](docs/architecture.md) | 要改结构、加抽象层 |
 | [docs/desktop-scope.md](docs/desktop-scope.md) | 不确定某段逻辑该在端上还是远端 |
 | [docs/security-boundary.md](docs/security-boundary.md) | 对外讲安全，或评审边界 |
 | [docs/production-readiness.md](docs/production-readiness.md) | 上线前逐条核对 |
-| [docs/reviews/scale-readiness-review-2026-11-25.md](docs/reviews/scale-readiness-review-2026-11-25.md) | 按大型银行生产规模推演整改，排期与验收用 |
-| [docs/project-backlog.md](docs/project-backlog.md) | 项目级整改总台账：先去重，再按信任/资金/交付排序 |
-| [docs/reviews/architecture-review-backlog.md](docs/reviews/architecture-review-backlog.md) | 架构评审的 29 条细项与验收标准 |
-| [docs/ui-ux-backlog.md](docs/ui-ux-backlog.md) | 主壳产品化细项（19 条 + 7 个阻塞） |
-| [docs/ai-leverage-backlog.md](docs/ai-leverage-backlog.md) | AI 杠杆与证据链细项 |
-| [docs/PLAN.md](docs/PLAN.md) | 想看最初诉求与路线 |
-| [CHANGELOG.md](CHANGELOG.md) | 版本变更记录（版本唯一来源见 `Cargo.toml`） |
+| [docs/handoff.md](docs/handoff.md) | 换机器/换会话怎么接着干 |
+
+**历史与证据**：[docs/archive/README.md](docs/archive/README.md) 索引 PLAN、评审快照、项目台账与两份 backlog。
 
 规模数字不手抄：`npm run stats`。
 
 ## 贡献
 
-**AI 从 [AGENTS.md](AGENTS.md) 开始，不要从本文件开始。** 那里有只读区、9 条禁令和
+**AI 从 [AGENTS.md](AGENTS.md) 开始，不要从本文件开始。** 那里有只读区、10 条禁令和
 逐级下发的阅读顺序：根 `AGENTS.md` → `docs/constitution.md` → 目标目录最近的 `AGENTS.md`
 → 该目录 `README.md`。规则只写一处，本文件不重复。
 
