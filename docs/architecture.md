@@ -1,6 +1,6 @@
 # 架构：三条边界与四层模型
 
-> 状态：目标架构（2026-11-25 起）。当前代码正在按本文迁移，差距见 §7。
+> 状态：当前分层口径（2026-11-25 定稿，四层迁移已完成）。未收口项见 §7。
 > 相关：[docs/rust-style.md](rust-style.md)、[docs/constitution.md](constitution.md)
 
 ## 0. 一句话
@@ -175,9 +175,8 @@ RoutedBanking → Router → TcpTransport → 假后台（真 socket）
 | ② | IPC DTO | `BootInfo`、`TxResult`（生成到 `generated/`） | `commands.rs` + ts-rs |
 | ③ | 远端 DTO | `RemoteTxRequest`、`RemoteTxAck` | `contracts/remote-api.md` |
 
-**当前问题**：② 直接复用了 ④ 的领域类型（`TxResult`、`MenuView`）。
-后果：改了领域字段就改了 IPC 契约。目标是把领域类型与 IPC DTO 之间放一层映射，
-映射是纯函数、可单测。
+**已裁决的取舍**：② 仍复用领域类型（`TxResult`、`MenuView`），由 ts-rs 生成 + 契约门禁约束。
+代价是领域字段变更必须同步契约与生成物；加一层纯转换映射暂不做，理由见 §7。
 
 ## 5. 三个问题：抽象的准入协议
 

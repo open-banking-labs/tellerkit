@@ -1,5 +1,7 @@
 # 架构评审待办 · TellerKit
 
+> **历史快照（2026-11-25，基线 `155e0fa`）**：文中「全部未开始」是当时状态；现行结论看 [production-readiness.md](../production-readiness.md)。
+
 > 来源：2026-11-25 架构评审（基线 `155e0fa`，工作区 worktree `dsh-20ed3bca-448c`）。
 > 用途：跨会话逐步实施。**一项一次会话、一项一个 PR**，不要合并扫描。
 > 总排序以 [项目级整改总台账](../project-backlog.md) 为准；本文件的 M1–M4 是细项证据与验收标准。

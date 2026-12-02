@@ -19,7 +19,7 @@
 ## 对外契约
 
 命令清单见 `contracts/ipc-commands.md`，DTO 见 `contracts/shell-api.md`。
-新增命令必须同时改契约、前端 `src/contracts.ts`、`check-contracts` 门禁。
+新增命令必须先在 `changes/` 写提案，批准后改契约；前端类型由 `npm run bindings` 生成到 `generated/`，禁止手写 `src/contracts.ts`（ADR-0007）。
 
 ## 测试
 

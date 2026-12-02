@@ -1,7 +1,7 @@
 # 安全加固 · 行为规格
 
 - 能力 ID：`040-security-hardening`
-- 状态：draft（待人工评审；评审依据见 [docs/reviews/2026-11-25-security-review.md](../../docs/reviews/2026-11-25-security-review.md)）
+- 状态：draft（待人工评审；评审依据见 [docs/reviews/2026-11-25-security-review.md](../../../docs/reviews/2026-11-25-security-review.md)）
 - 关联契约：`contracts/ipc-commands.md`、`contracts/shell-api.md`、`contracts/lifecycle.md`
 
 ## 背景

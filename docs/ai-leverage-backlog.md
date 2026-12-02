@@ -31,17 +31,13 @@
 
 ## 已知障碍（开工前先知道，别当成自己的锅）
 
-- 2026-11-25 实测：`tools/check-ai-rules.mjs` 会**扫描 `.agents/worktrees/` 下的旧 worktree 拷贝**，而那份拷贝里含有 `dbg!(` 正则字面量，于是误报 `残留 dbg!()`，`npm run gate` 因此非 0。这是门禁自身的盲区（walkAll 未排除 `.agents/`），与本次文档无关；修法：给 `walkAll` 加排除，或清理旧 worktree。属于 AI-02 之外的独立小修，谁遇到谁提 `chore/` 分支。
-- `docs/reviews/` 目前未纳入版本管理（`git status` 里是 untracked）；AI-07 落地前先决定它是否入库。
+- 历史障碍（已修）：`check-ai-rules.mjs` 曾扫描 `.agents/worktrees/` 下旧拷贝造成误报；修法记录见 [台账归档 §6 第 3 条](archive/project-backlog-history-2026-11.md)，本机操作口径见 [handoff.md](handoff.md)。
+- `docs/reviews/` 已纳入版本管理，是**历史快照**；开工前不要把它当现行待办。
 
-## 全局约束（每个会话开工前读一遍）
+## 全局约束
 
-1. 只读区不得改：`contracts/**`、`docs/adr/**`、`docs/constitution.md`、`.agents/presets/**`、`changes/**`（只能新增提案）。
-2. 不在本机跑 cargo；编译走 `scripts/remote-build.sh`。本地只跑 `npm run gate` 的 node 部分。
-3. 门禁结论只认 `npm run gate` 的 exit code；失败不自动重试——一次失败、一次分析、一次人工决定。
-4. 一次任务一个文件 / 一个 trait / 一个页面；单次新增 >300 行退回重拆。
-5. 不得为实现改契约；不得跨层 import；前端不判权限。
-6. 别把指标当 KPI 刷（`docs/metrics.md` 的反模式一节）。
+规则只在根 [AGENTS.md](../AGENTS.md) 定义：只读区、编译纪律、门禁口径、任务粒度、不得改契约。
+本台账补充两条：指标只用于观察不刷 KPI（见 [metrics.md](metrics.md)）；缺契约写 `changes/` 提案，不自行加字段。
 
 ---
 
@@ -66,7 +62,7 @@
 
 ### AI-03 决策清单（已否决 / 已被取代）
 
-- **证据**：宪法第 7 条 vs `changes/012` 的口径冲突；`docs/PLAN.md` 的"砍掉/延后"清单只存在于散文里，新 Agent 会重提 GPUI 全量、按角色分包、字段级权限、dylib 插件。
+- **证据**：宪法第 7 条 vs `changes/012` 的口径冲突；`docs/archive/PLAN-2026-11.md` 的"砍掉/延后"清单只存在于散文里，新 Agent 会重提 GPUI 全量、按角色分包、字段级权限、dylib 插件。
 - **改哪里**：`docs/decisions.json`（schema：`id / title / status(accepted|superseded|rejected) / supersedes / scope / reason / refs`）；新增 `tools/check-decisions.mjs`（id 唯一、status 枚举、supersedes 指向存在、`rejected` 必须有 `reason`）；`tools/dispatch.mjs` 注入"不要重提以下已否决方案"摘要。
 - **怎么判绿**：`node tools/check-decisions.mjs` 退出 0；`dispatch --print` 的提示词里能看到决策摘要。
 - **停手条件**：宪法第 7 条需要人改（走 `changes/`），AI 只提案；`docs/adr/**` 只读，别直接改 ADR 正文。
@@ -125,7 +121,7 @@
 
 ### AI-10 端侧 AI 预留改成"可验证的空槽"（changes 提案）
 
-- **证据**：`docs/PLAN.md` §11.6 故意只写规则不写字段，因为"现在加空字段会立刻被门禁当成契约与实现不一致"；而门禁的 `AI_TOKENS` 拉黑让"加字段"更难。
+- **证据**：`docs/archive/PLAN-2026-11.md` §11.6 故意只写规则不写字段，因为"现在加空字段会立刻被门禁当成契约与实现不一致"；而门禁的 `AI_TOKENS` 拉黑让"加字段"更难。
 - **改哪里**：新增 `changes/` 提案：①契约登记 `assist.suggestTx/prefill/riskHint` 为 unimplemented（contract 层本来就被派发器拒派，只能人改）；②审计事件枚举加 `ai_suggestion/ai_prefill/ai_risk_hint`；③`aiAssistCapable` 字段；④新门禁 `check-assist`：槽存在 + **无任何实现** + 事件已登记；⑤威胁模型：数据出境、业务包内容注入提示词、建议溯源、模型离线降级。
 - **怎么判绿**：提案被人批；`check-assist` 绿；前端仍无任何模型调用。
 - **停手条件**：宪法第 10 条不能由 AI 改；AI 只能写提案，不能动手实现。

@@ -1,5 +1,7 @@
 # TellerKit 柜面终端 · UI/UX 评审
 
+> **历史快照（2026-11-25 实测）**：细项已拆到 [ui-ux-backlog.md](../ui-ux-backlog.md)，本文不更新状态。
+
 - 日期：2026-11-25
 - 对象：`apps/shell` 的 P0 主壳（Vue 3 + Tauri 2），含生产构建实测
 - 方法：读 UI 源码/样式；`npm run build` + `vite preview`；Chromium 实测 1214×653、1100×700、1366×768；DOM 尺寸与 WCAG 2.1 对比度计算

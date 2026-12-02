@@ -1,6 +1,6 @@
 # 安全加固 · 任务
 
-> 机器可读格式。来源：[docs/reviews/2026-11-25-security-review.md](../../docs/reviews/2026-11-25-security-review.md)。
+> 机器可读格式。来源：[docs/reviews/2026-11-25-security-review.md](../../../docs/reviews/2026-11-25-security-review.md)。
 > `tools/check-tasks.mjs` 校验结构，`tools/run-task.mjs` 执行验收命令。
 > 单元格内不得出现 `|`；多路径用英文逗号；验收命令只能有一条。
 
