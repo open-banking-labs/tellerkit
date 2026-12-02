@@ -42,6 +42,7 @@ tasks.md ──dispatch──▶ 提示词（含预设 + 场景 + 白名单 + �
 - 必须过 `gate` 检查，且分支要 up-to-date
 - 不需要人工 approve（单人项目自审会死锁），但 **PR 正文必须自检**
 - AI 可以开 PR、可以读检查结果，**不能**点合并
+- 提交信息与 PR 标题规范见 [commit-style.md](commit-style.md)；本地钩子：`git config core.hooksPath .githooks`。
 
 ## 人保留的四个决策点
 

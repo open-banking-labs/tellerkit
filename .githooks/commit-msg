@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# 提交信息钩子：标题与正文按 docs/commit-style.md 检查；PR 标题检查见审计报告。
+# 安装：git config core.hooksPath .githooks
+set -eu
+exec node tools/check-commit-msg.mjs "$1"
