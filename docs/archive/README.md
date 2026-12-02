@@ -9,6 +9,8 @@
 | [project-backlog-history-2026-11.md](project-backlog-history-2026-11.md) | 追 PR 栈、逐条执行记录与验收数字原文 | [handoff.md](../handoff.md) |
 | [reviews/](../reviews/) | 追评审当时的实测证据与 ID 映射 | [handoff.md](../handoff.md) · 各专项台账 |
 
+代码评审快照已归档到 [reviews/code-review-rust-2026-11.md](../reviews/code-review-rust-2026-11.md)。
+
 仍在维护的台账**不在**归档区：[ui-ux-backlog.md](../ui-ux-backlog.md)（UX 待办）、
 [ai-leverage-backlog.md](../ai-leverage-backlog.md)（AI 杠杆待办）。
 

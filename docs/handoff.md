@@ -21,6 +21,7 @@
 ## 开工前检查
 
 10. `git fetch --all` → 确认目标分支/pr；不要只看 `main`。
-11. 读最近的 `AGENTS.md` → 相关 `contracts/` 条目 → 任务 spec/tasks；一次一个文件/trait/页面，新增 >300 行退回重拆。
-12. 改 Rust 后跑 `npm run bindings`；跨语言类型只来自 `generated/`，禁止手写 `contracts.ts`。
-13. 门禁失败不自动重试：一次失败 → 一次分析 → 一次人工决策；不声称「测试已通过」，只报命令 + exit code。
+11. 待办从 [docs/backlog.md](backlog.md) 进，一次只做一个 ID。
+12. 读最近的 `AGENTS.md` → 相关 `contracts/` 条目 → 任务 spec/tasks；一次一个文件/trait/页面，新增 >300 行退回重拆。
+13. 改 Rust 后跑 `npm run bindings`；跨语言类型只来自 `generated/`，禁止手写 `contracts.ts`。
+14. 门禁失败不自动重试：一次失败 → 一次分析 → 一次人工决策；不声称「测试已通过」，只报命令 + exit code。
