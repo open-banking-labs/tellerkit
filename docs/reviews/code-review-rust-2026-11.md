@@ -1,9 +1,11 @@
 # Rust 代码评审（对照 Google Rust Style Guide）
 
+> **历史快照（2026-11-25）**：文中数字与行号对应当时基线；现行写法以 [docs/rust-style.md](../rust-style.md) 为准。
+
 - 评审日期：2026-11-25
 - 范围：`packages/**`、`apps/shell/src-tauri/**`、`tools/mtree-tool/**`，共 21 个 `.rs`、8385 行（生产 4420 / 测试 3965）
 - 方法：机械检查（脚本）+ `cargo clippy --workspace --all-targets` + 人工通读
-- 规范：[docs/rust-style.md](rust-style.md)
+- 规范：[docs/rust-style.md](../rust-style.md)
 
 ---
 

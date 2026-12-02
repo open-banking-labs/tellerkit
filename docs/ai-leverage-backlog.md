@@ -25,7 +25,7 @@
 
 - 规模 `npm run stats`：能力 15、任务 55、场景 84、契约结构体 16、生成 TS 类型 17、IPC 命令 23。
 - 派发 `npm run metrics`：记录 3 条（全已裁决），**覆盖率 3/55 = 5.5%**，PASS 3 / FAIL 0 / OUT_OF_SCOPE 0，耗时中位 390ms。
-- 代码 `docs/code-review-rust.md`：21 个 .rs、8385 行（生产 4420 / 测试 3965），clippy 5 条警告；毒锁 `into_inner()` 4 处：`packages/journal-sqlite/src/lib.rs:86`、`packages/core/src/device.rs:335`、`packages/core/src/tx.rs:176`、`packages/core/src/tx.rs:180`。
+- 代码（2026-11-25 快照）：[docs/reviews/code-review-rust-2026-11.md](reviews/code-review-rust-2026-11.md)：21 个 .rs、8385 行（生产 4420 / 测试 3965），clippy 5 条警告；毒锁 `into_inner()` 4 处：`packages/journal-sqlite/src/lib.rs:86`、`packages/core/src/device.rs:335`、`packages/core/src/tx.rs:176`、`packages/core/src/tx.rs:180`。
 - 上生产阻断：8 项（`docs/production-readiness.md` B1–B8），其中 5 项不是代码问题。
 - 已知口径冲突：`docs/constitution.md` 第 7 条仍写"不做 iframe 沙箱"，而 `changes/012` 与 README 已采用 iframe 沙箱——AI 只读宪法会被误导（这正是 AI-03 的由来）。
 
