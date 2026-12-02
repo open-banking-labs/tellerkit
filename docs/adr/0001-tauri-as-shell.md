@@ -33,3 +33,5 @@
 - **Electron**：内存与包体积正是本项目要解决的问题。
 - **GPUI / GPUI Kit**：pre-1.0、组件需自建、与 Zed 内部需求强绑定；迁移评估为 97k 行重写。见 ADR-0004。
 - **原生 WinForms/WPF**：开发效率与跨平台性差，且无法复用 Web 生态。
+
+追记（2026-12-02）：前端类型改由 `npm run bindings` 生成，手写 `src/contracts.ts` 已由 ADR-0007 废止；原文保留，不改写历史结论。

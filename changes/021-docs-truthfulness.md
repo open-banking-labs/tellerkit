@@ -5,6 +5,16 @@
 只读区里同一类问题：**文档停留在迁移前的事实**，导致按文档工作的 AI 得出错误结论。
 本提案只覆盖文档措辞，不改代码、不改契约、不删历史证据。拆分与否由负责人决定。
 
+状态：已按负责人 2026-12-02 授权应用（会话记录）。
+
+## 应用记录（2026-12-02）
+
+- 已应用：`docs/constitution.md` 第 2 条路径 `crates/tellerkit-core` → `packages/core`，其余文字不动。
+- 已应用：`docs/constitution.md` 第 7 条沙箱行改为「已落地的受限 iframe 沙箱 + 非安全边界 + 服务端每次请求独立判定」，链接 `docs/security-boundary.md` §4.5；减法优先原意不变，不为假想需求做进程级隔离。
+- 已应用：`docs/adr/0005-snapshot-lifecycle.md` 末尾追加 ADR-0006 迁移路径追记，原文不改写。
+- 已应用：`docs/adr/0001-tauri-as-shell.md` 末尾追加 `npm run bindings` 生成类型、手写 `src/contracts.ts` 已由 ADR-0007 废止的追记，原文不改写。
+- 本状态行与清单随提案一并更新；以下分析与风险保留原样，供追溯。
+
 ## 冲突一：iframe 沙箱
 
 - `docs/constitution.md:84`：「ES module 加载（不做 iframe 沙箱，直到出现不可信第三方包）」。
