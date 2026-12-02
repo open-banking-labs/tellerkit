@@ -62,7 +62,7 @@
 
 ### AI-03 决策清单（已否决 / 已被取代）
 
-- **证据**：宪法第 7 条 vs `changes/012` 的口径冲突；`docs/PLAN.md` 的"砍掉/延后"清单只存在于散文里，新 Agent 会重提 GPUI 全量、按角色分包、字段级权限、dylib 插件。
+- **证据**：宪法第 7 条 vs `changes/012` 的口径冲突；`docs/archive/PLAN-2026-11.md` 的"砍掉/延后"清单只存在于散文里，新 Agent 会重提 GPUI 全量、按角色分包、字段级权限、dylib 插件。
 - **改哪里**：`docs/decisions.json`（schema：`id / title / status(accepted|superseded|rejected) / supersedes / scope / reason / refs`）；新增 `tools/check-decisions.mjs`（id 唯一、status 枚举、supersedes 指向存在、`rejected` 必须有 `reason`）；`tools/dispatch.mjs` 注入"不要重提以下已否决方案"摘要。
 - **怎么判绿**：`node tools/check-decisions.mjs` 退出 0；`dispatch --print` 的提示词里能看到决策摘要。
 - **停手条件**：宪法第 7 条需要人改（走 `changes/`），AI 只提案；`docs/adr/**` 只读，别直接改 ADR 正文。
@@ -121,7 +121,7 @@
 
 ### AI-10 端侧 AI 预留改成"可验证的空槽"（changes 提案）
 
-- **证据**：`docs/PLAN.md` §11.6 故意只写规则不写字段，因为"现在加空字段会立刻被门禁当成契约与实现不一致"；而门禁的 `AI_TOKENS` 拉黑让"加字段"更难。
+- **证据**：`docs/archive/PLAN-2026-11.md` §11.6 故意只写规则不写字段，因为"现在加空字段会立刻被门禁当成契约与实现不一致"；而门禁的 `AI_TOKENS` 拉黑让"加字段"更难。
 - **改哪里**：新增 `changes/` 提案：①契约登记 `assist.suggestTx/prefill/riskHint` 为 unimplemented（contract 层本来就被派发器拒派，只能人改）；②审计事件枚举加 `ai_suggestion/ai_prefill/ai_risk_hint`；③`aiAssistCapable` 字段；④新门禁 `check-assist`：槽存在 + **无任何实现** + 事件已登记；⑤威胁模型：数据出境、业务包内容注入提示词、建议溯源、模型离线降级。
 - **怎么判绿**：提案被人批；`check-assist` 绿；前端仍无任何模型调用。
 - **停手条件**：宪法第 10 条不能由 AI 改；AI 只能写提案，不能动手实现。
