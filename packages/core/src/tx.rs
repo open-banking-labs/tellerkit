@@ -1,6 +1,6 @@
-//! 交易引擎（P1 第一片）：状态机 + 幂等 + 离线边界。
+//! 交易引擎：状态机 + 幂等 + 离线边界。
 //!
-//! 这一层刻意不碰 IO：主机是 trait，落盘与重放在后续切片里接。
+//! 这一层刻意不碰 IO：主机、账本、时钟都是端口，纯内存用例要能跑完每条分支。
 //! 原因很实际——交易状态机是柜面最容易出错的地方，它必须能脱离网络、
 //! 数据库和设备，用纯内存用例把每条分支跑一遍。
 
@@ -1041,9 +1041,7 @@ mod tests {
     }
 
     // S-02 对抗 / 边界：首次是"断网且不支持离线"的拒绝，网络恢复后用同一键重试。
-    // 现状把这次拒绝缓存进幂等索引，所以同一键永远不会再打主机——尽管首次文案
-    // 让柜员"等网络恢复后重试"。本用例只锁定安全性质（主机只调一次、不入队），
-    // 该文案与缓存行为的张力见 T-02 回报，是否改成"用新键重试"由人决定。
+    // 瞬时失败不得写入幂等结论：同一键必须真正重试，否则柜员被迫换新键，反而可能重复扣账。
     #[test]
     fn s06_transient_rejection_is_not_cached_so_retry_reaches_host() {
         let host = ScriptedHost::new(vec![Err(HostError::Unavailable), Ok("TX-RECOVERED".into())]);
@@ -1095,10 +1093,8 @@ mod tests {
         assert_eq!(host.calls(), 1, "校验失败不应把幂等键写死为拒绝");
     }
 
-    // S-02 对抗（现状锁定，非规格背书）：同一幂等键携带不同交易要素重复提交。
-    // 引擎只按 key 去重，不比对 tx_code / amount / elements，返回第一笔的 reference。
-    // spec 未定义此情形；若产品要求"键复用但要素不同必须显式冲突"，应先改实现，
-    // 再反转本用例——不允许为了变绿直接改断言。
+    // S-02 对抗：同一幂等键换要素不是"重复提交"，是键被挪作他用。
+    // 本地必须识别为冲突并拒绝，不能把第一笔的流水号交给柜员。
     #[test]
     fn s07_reusing_key_with_different_payload_is_rejected() {
         let host = ScriptedHost::new(vec![Ok("TX-A".into()), Ok("TX-B".into())]);
@@ -1133,7 +1129,7 @@ mod tests {
         );
         assert_eq!(first.reference(), Some("TX-A"));
 
-        // 旧签名把两组要素都拼成 `a=b,c=d`，会误当重复提交并放行第一笔的流水号。
+        // 规范化签名必须消除分隔符碰撞，否则不同要素会被误判为同一笔。
         let collided = engine.submit(&host, req("k-collision").element("a", "b,c=d"));
         assert_eq!(collided.status(), TxStatus::Rejected);
         assert!(collided.message().contains("幂等键已用于另一笔交易"));
