@@ -1,6 +1,6 @@
 //! TellerKit 主壳。
 //!
-//! 职责边界（PLAN.md §4）：
+//! 职责边界见 `docs/architecture.md` §2：
 //! - Rust 侧持有唯一真相源：菜单树、权限快照、mock 宿主、本地菜单包仓库；
 //! - 前端只拿"已经剪枝好的可见菜单"，不拿全量树，也不做权限判断；
 //! - 启动路径上**没有**任何网络等待：本地包 → 验签 → 反序列化；
@@ -73,9 +73,9 @@ pub struct AppState {
     pub(crate) startup_fatal: bootstrap::StartupFatal,
     /// 账本打不开时的告警。柜面宁可"能开但提示异常"，也不要"打不开"。
     pub(crate) journal_warning: Option<String>,
-    /// 交易引擎：幂等索引 + 待重放队列（P1.4 会落盘）。
+    /// 交易引擎：幂等索引 + 待重放队列；状态由本地账本跨重启恢复。
     pub(crate) tx: TxEngine,
-    /// 设备集合：P1.2 的 mock 适配器，P3 换真机只换这一处构造。
+    /// 设备集合：真机/mock 只替换这里的适配器，业务代码不依赖型号。
     pub(crate) devices: Devices,
     /// 已加载的业务包（按依赖拓扑序）。前端按 route 找模块。
     pub(crate) packages: Vec<BizPackage>,
@@ -239,8 +239,7 @@ fn build_remote(appdata: &std::path::Path) -> (ports::RemoteChoice, Option<Strin
 
 /// 后台重放线程。
 ///
-/// 为什么需要：挂起交易的自动重放以前只在前端 tick 时发生，
-/// 界面关掉就等于停摆。柜面终端下班后常留着进程，这时候更需要它自己跑。
+/// 为什么需要：重放必须在进程内持续推进，不能依赖前端 tick——窗口关闭或柜员离开时进程仍在跑。
 ///
 /// 间隔由 `TK_REPLAY_INTERVAL_SECS` 控制，默认 60 秒；`0` 关闭。
 fn spawn_replay_worker(handle: tauri::AppHandle) {
