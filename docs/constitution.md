@@ -23,7 +23,7 @@
 
 抽象层不得 import 实现层；跨层 import 一律禁止。
 
-- `crates/tellerkit-core` 不得依赖 `tauri`、不得依赖 `src-tauri`。
+- `packages/core` 不得依赖 `tauri`、不得依赖 `src-tauri`。
 - `src/`（前端）不得 import 核心库，不得自己判断权限。
 - 业务包只能调主壳暴露的接口，不得直接访问文件系统/网络。
 
@@ -81,7 +81,7 @@
 
 - 全量菜单树 + 权限快照（不做按角色分包）
 - 业务包 = 前端资源 + 元数据 + 签名（不做 Rust dylib 动态加载）
-- ES module 加载（不做 iframe 沙箱，直到出现不可信第三方包）
+- ES module 加载 + 受限 iframe 沙箱（已落地）；沙箱只挡 DOM/网络/能力面，**不是安全边界**，权限仍由服务端每次请求独立判定（见 `docs/security-boundary.md` §4.5）。
 
 ---
 
