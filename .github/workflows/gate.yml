@@ -20,19 +20,47 @@ jobs:
           # 变更保护要能拿到 PR base / push before 那次提交
           fetch-depth: 0
 
+      - name: 变更范围
+        id: scope
+        shell: bash
+        run: |
+          set -eu
+          base="${{ github.event.pull_request.base.sha }}"
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD 2>/dev/null; then
+            base="$(git rev-parse HEAD^)"
+          fi
+          if git diff --name-only "$base" HEAD | grep -qvE '^(docs/|changes/|\.github/|LICENSE$|\.gitignore$|.*\.md$)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "范围基线：$base"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.scope.outputs.code == 'true'
         with:
           components: rustfmt
 
       - uses: Swatinem/rust-cache@v2
+        if: steps.scope.outputs.code == 'true'
 
       - name: 安装依赖
         run: npm ci
+
+      - name: PR 标题符合提交规范
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node tools/check-commit-msg.mjs --subject "$PR_TITLE"
 
       # 宪法第 1 条：契约只能由人改，且必须留下提案。PR 用 base.sha，
       # push 用 event.before；取不到基线（新分支/浅克隆）时退回 HEAD^。
@@ -63,21 +91,38 @@ jobs:
           fi
 
       - name: 核心逻辑测试
+        if: steps.scope.outputs.code == 'true'
         run: cargo test --workspace --locked
 
       - name: Clippy（-D warnings）
+        if: steps.scope.outputs.code == 'true'
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
       - name: 生成物必须与源码同步
+        if: steps.scope.outputs.code == 'true'
         run: |
           npm run bindings
           git diff --exit-code -- apps/shell/src/generated
 
       - name: 前端类型检查与打包
+        if: steps.scope.outputs.code == 'true'
         run: npm run build
 
-      - name: 门禁
-        run: npm run gate
+      - name: Node 门禁
+        shell: bash
+        run: |
+          node tools/check-boundaries.mjs
+          node tools/check-contracts.mjs
+          node tools/check-tasks.mjs
+          node tools/check-ai-rules.mjs
+          node tools/check-trajectory.mjs
+          node tools/check-bank-names.mjs
+          node tools/check-version.mjs
+          node tools/check-module-depth.mjs --strict
+
+      - name: Rust 格式
+        if: steps.scope.outputs.code == 'true'
+        run: cargo fmt --all -- --check
 
       - name: 派发指标（信息性）
         run: npm run metrics
