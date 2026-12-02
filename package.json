@@ -25,6 +25,7 @@
     "metrics": "node tools/metrics.mjs",
     "plan": "node tools/plan-parallel.mjs",
     "stats": "node tools/stats.mjs",
-    "check:bank-names": "node tools/check-bank-names.mjs"
+    "check:bank-names": "node tools/check-bank-names.mjs",
+    "check:commit-msg": "node tools/check-commit-msg.mjs"
   }
 }
